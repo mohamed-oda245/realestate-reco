@@ -1,0 +1,182 @@
+{
+  "listings": 240,
+  "profiles": {
+    "train": 14,
+    "test": 6
+  },
+  "constraints": 630,
+  "hidden": 32,
+  "embedding": 16,
+  "l2": 0.001,
+  "lr": 0.01,
+  "params": 3200,
+  "tuning": {
+    "method": "grid search on a validation split of the hand-ranked training profiles",
+    "validation_profiles": [
+      "p03",
+      "p06",
+      "p10",
+      "p13"
+    ],
+    "configurations_tried": 48,
+    "selected_by": "validation MRR",
+    "reproduce": "python3 -m tools.tune"
+  },
+  "epochs": 800,
+  "train_seconds": 1.9,
+  "held_out_listings": 40,
+  "train": {
+    "n": 14,
+    "top3_hit_rate": 1.0,
+    "mrr": 0.7023809523809523,
+    "per_profile": [
+      {
+        "profile": "p01",
+        "model_top": "L113",
+        "my_top": "L113",
+        "rank_of_my_top": 1,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p02",
+        "model_top": "L109",
+        "my_top": "L128",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p03",
+        "model_top": "L025",
+        "my_top": "L050",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p04",
+        "model_top": "L124",
+        "my_top": "L124",
+        "rank_of_my_top": 1,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p05",
+        "model_top": "L155",
+        "my_top": "L075",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p06",
+        "model_top": "L173",
+        "my_top": "L173",
+        "rank_of_my_top": 1,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p07",
+        "model_top": "L040",
+        "my_top": "L016",
+        "rank_of_my_top": 3,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p08",
+        "model_top": "L009",
+        "my_top": "L129",
+        "rank_of_my_top": 2,
+        "top3_overlap": 2
+      },
+      {
+        "profile": "p09",
+        "model_top": "L062",
+        "my_top": "L054",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p10",
+        "model_top": "L183",
+        "my_top": "L183",
+        "rank_of_my_top": 1,
+        "top3_overlap": 2
+      },
+      {
+        "profile": "p11",
+        "model_top": "L035",
+        "my_top": "L035",
+        "rank_of_my_top": 1,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p12",
+        "model_top": "L130",
+        "my_top": "L130",
+        "rank_of_my_top": 1,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p13",
+        "model_top": "L236",
+        "my_top": "L044",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      },
+      {
+        "profile": "p14",
+        "model_top": "L155",
+        "my_top": "L213",
+        "rank_of_my_top": 2,
+        "top3_overlap": 3
+      }
+    ]
+  },
+  "test": {
+    "n": 6,
+    "top3_hit_rate": 0.5,
+    "mrr": 0.3333333333333333,
+    "per_profile": [
+      {
+        "profile": "p15",
+        "model_top": "L020",
+        "my_top": "L026",
+        "rank_of_my_top": 2,
+        "top3_overlap": 2
+      },
+      {
+        "profile": "p16",
+        "model_top": "L067",
+        "my_top": "L232",
+        "rank_of_my_top": 3,
+        "top3_overlap": 2
+      },
+      {
+        "profile": "p17",
+        "model_top": "L003",
+        "my_top": "L063",
+        "rank_of_my_top": 4,
+        "top3_overlap": 1
+      },
+      {
+        "profile": "p18",
+        "model_top": "L115",
+        "my_top": "L083",
+        "rank_of_my_top": 2,
+        "top3_overlap": 2
+      },
+      {
+        "profile": "p19",
+        "model_top": "L079",
+        "my_top": "L094",
+        "rank_of_my_top": 6,
+        "top3_overlap": 0
+      },
+      {
+        "profile": "p20",
+        "model_top": "L036",
+        "my_top": "L082",
+        "rank_of_my_top": 4,
+        "top3_overlap": 0
+      }
+    ]
+  }
+}
