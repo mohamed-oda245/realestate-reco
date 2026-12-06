@@ -2,10 +2,10 @@
 
 A buyer states a budget, an area and a number of bedrooms, and gets back the listings that fit, ranked, with a reason for every position. When nothing fits, it says so instead of showing the closest thing and calling it a match.
 
-1. **Requirements Before Ranking** — budget, area, bedrooms, type, must-haves and delivery are conditions, so a listing that fails one never appears as a match.
-2. **A Reason per Match** — up to three lines read off the fit terms that were actually scored, so the order can be explained to the buyer instead of defended.
-3. **The Closest Misses** — when nothing clears the requirements it names the two nearest listings and what each one misses on, so the ask can be adjusted.
-4. **Scores Without Python** — the trained weights export to a bundle a browser can score with, so the same ranking can run inside a chat page.
+1. **Requirements Before Ranking** → budget, area, bedrooms, type, must-haves and delivery are conditions, so a listing that fails one never appears as a match.
+2. **A Reason per Match** → up to three lines read off the fit terms that were actually scored, so the order can be explained to the buyer instead of defended.
+3. **The Closest Misses** → when nothing clears the requirements it names the two nearest listings and what each one misses on, so the ask can be adjusted.
+4. **Scores Without Python** → the trained weights export to a bundle a browser can score with, so the same ranking can run inside a chat page.
 
 ## What the tests show
 
