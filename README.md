@@ -1,6 +1,6 @@
 # realestate-reco
 
-A two-tower recommender for the real-estate lane: state the criteria, get ranked matches with a reason per match, and when nothing meets the requirements it says so instead of showing a match that is not one.
+A two-tower recommender for a real-estate office: the buyer states budget, area and bedrooms, and it ranks 240 listings with a reason per match. When nothing fits, it says so instead of showing a near miss.
 
 ```
 python3 -m reco.train          # trains the towers, writes data/towers.npz and data/metrics.json
