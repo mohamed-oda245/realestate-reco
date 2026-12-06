@@ -1,6 +1,17 @@
-# realestate-reco
+# Property Match Recommender
 
-A two-tower recommender for a real-estate office: the buyer states budget, area and bedrooms, and it ranks 240 listings with a reason per match. When nothing fits, it says so instead of showing a near miss.
+A buyer states a budget, an area and a number of bedrooms, and gets back the listings that fit, ranked, with a reason for every position. When nothing fits, it says so instead of showing the closest thing and calling it a match.
+
+1. **Requirements Before Ranking** — budget, area, bedrooms, type, must-haves and delivery are conditions, so a listing that fails one never appears as a match.
+2. **A Reason per Match** — up to three lines read off the fit terms that were actually scored, so the order can be explained to the buyer instead of defended.
+3. **The Closest Misses** — when nothing clears the requirements it names the two nearest listings and what each one misses on, so the ask can be adjusted.
+4. **Scores Without Python** — the trained weights export to a bundle a browser can score with, so the same ranking can run inside a chat page.
+
+## What the tests show
+
+- **38 checks** with `python3 -m tests.test_all`, 8 of them comparing the hand-derived gradients against finite differences, so the training code is verified rather than assumed.
+- **Top-3 hit rate 0.50 and MRR 0.333** on 6 buyer profiles held out entirely, with the 40 listings they are ranked against kept out of every training pair. On the training profiles the same measures are 1.00 and 0.702.
+- **Where those numbers come from, and their limit:** the labels are 630 hand-ranked pairwise judgements over 20 invented buyer profiles, not click data. Six test profiles is a small sample, and the catalogue is generated, not scraped.
 
 ```
 python3 -m reco.train          # trains the towers, writes data/towers.npz and data/metrics.json
