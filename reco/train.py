@@ -73,8 +73,11 @@ def evaluate(model, rows, profiles, hold, train_pool):
     out = []
     for p in profiles:
         ranked, cands = labels.ranked_ids(p, rows, labels.pool_for(p, hold, train_pool))
-        u = model.embed_users(features.user_vector(p["criteria"])[None, :])
-        s = {lid: float(u @ items[idx[lid]].T) for lid in cands}
+        # One flat score per candidate. The dot product is the same as before; the ravel is
+        # there because float() on a one-element array is an error on current NumPy.
+        u = model.embed_users(features.user_vector(p["criteria"])[None, :]).ravel()
+        scores = items @ u
+        s = {lid: float(scores[idx[lid]]) for lid in cands}
         pred = sorted(cands, key=lambda lid: -s[lid])
         best = ranked[0]
         rank_of_best = pred.index(best) + 1
