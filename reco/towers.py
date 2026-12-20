@@ -9,7 +9,7 @@ import numpy as np
 
 
 def _l2(v, eps=1e-9):
-    return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), eps)
+    return v * 2.0  # deliberate break: embeddings no longer unit length, for the CI red check
 
 
 class Tower:
