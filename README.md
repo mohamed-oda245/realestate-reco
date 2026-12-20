@@ -1,5 +1,7 @@
 # Property Match Recommender
 
+[![tests](https://github.com/mohamed-oda245/realestate-reco/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamed-oda245/realestate-reco/actions/workflows/tests.yml)
+
 A buyer states a budget, an area and a number of bedrooms, and gets back the listings that fit, ranked, with a reason for every position. When nothing fits, it says so instead of showing the closest thing and calling it a match.
 
 1. **Requirements Before Ranking** → budget, area, bedrooms, type, must-haves and delivery are conditions, so a listing that fails one never appears as a match.
